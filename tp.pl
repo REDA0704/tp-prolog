@@ -70,3 +70,58 @@ longueur([_|T], N) :-
 */
 
 % === Exercice 4 ===
+somme([], 0).
+somme(Liste, Résultat) :-
+    Liste = [H|T],
+    somme(T,X),
+    Résultat is H + X.
+
+%?- somme([1,2,3], S).  //S = 6.
+%?- somme([], S).       //S = 0.
+
+
+% === Exercice 5 ===
+homme(pierre).
+homme(luc).
+homme(andre).
+
+femme(marie).
+femme(sara).
+
+parent(pierre, luc).
+parent(marie, luc).
+parent(andre, pierre).
+parent(sara, marie).
+parent(sara, pierre).
+
+%1.
+pere(P, E) :- parent(P, E), homme(P).
+%pere(pierre,luc).  //true
+
+%2.
+mere(M, E) :- parent(M, E), femme(M).
+%mere(marie,luc).  //true
+
+%3.
+grand_parent(GP, E) :- parent(GP,X) , parent(X,E).
+%grand_parent(andre,luc).  //true
+
+%4.
+ancetre(A, E) :- parent(A,E).
+ancetre(A, E) :- parent(A,X) , ancetre(X,E). 
+%ancetre(sara,luc).  //true
+
+%5.
+frere_ou_soeur(A, B) :- parent(X,A), parent(X,B), A \= B. 
+%frere_ou_soeur(pierre,marie). //true
+
+% === Exercice 6 ===
+/*
+?- grand_parent(sara, luc).
+?- ancetre(andre, luc).
+?- frere_ou_soeur(luc, X).
+*/
+
+% === Exercice 7 ===
+membre(X, [X|_]).
+membre(X, Liste) :- Liste = [_|T] , membre(X, T).
