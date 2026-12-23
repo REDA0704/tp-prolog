@@ -38,7 +38,7 @@ meme_couleur(X, Y) :- couleur(X, Couleur), couleur(Y, Couleur).
 %3
 aiment_la_meme_chose(A, B) :- mange(A, X), mange(B, X).
 
-%?- aime_fruit(romain).
+%?- aime_fruit(romain). 
 %?- meme_couleur(banane, citron).
 %?- aiment_la_meme_chose(claire, lea).
 
@@ -117,11 +117,27 @@ frere_ou_soeur(A, B) :- parent(X,A), parent(X,B), A \= B.
 
 % === Exercice 6 ===
 /*
-?- grand_parent(sara, luc).
-?- ancetre(andre, luc).
-?- frere_ou_soeur(luc, X).
+?- grand_parent(sara, luc).//true
+?- ancetre(andre, luc).    //true
+?- frere_ou_soeur(luc, X). //false
 */
 
 % === Exercice 7 ===
 membre(X, [X|_]).
 membre(X, Liste) :- Liste = [_|T] , membre(X, T).
+
+/*
+?- membre(3, [1,2,3]).
+true.
+
+?- membre(X, [1,2,3]).
+X = 1 ;
+X = 2 ;
+X = 3.
+*/
+
+
+% === Exercice 8 ===
+max_liste([X], X).
+max_liste(Liste, Max) :- Liste = [H|T] , max_liste(T,M) ,( H>=M -> Max = H ; Max = M).
+%?- max_liste([1,2,200,3,100], X).  //X = 200 
